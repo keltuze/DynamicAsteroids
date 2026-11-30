@@ -1,63 +1,71 @@
 modID,fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
-dynamic_asteroids,da_header_sim,Пресеты и Симуляция,Header,Параметры потока и режимы,,,,,Asteroid Stream
-dynamic_asteroids,da_activePreset,Активный профиль,Int,2,,"0=Свой (все ползунки вручную); 1=Кинематографичный (70-280 камней / 400 ск / 0.5 проц остов / 1.0 проц лут / 40 ск мегалита); 2=Сбалансированный [По умолчанию] (140-560 камней / 600 ск / 1.5 проц остов / 2.0 проц лут / 45 ск мегалита, диапазон 30-60); 3=Шторм (210-700 камней / 1200 ск / 3.5 проц остов / 4.0 проц лут / 110 ск мегалита); 4=Хаос [Высокий риск / Высокая награда] (350-700 камней / 3000 ск / 7.0 проц остов / 8.0 проц лут / 210 ск мегалита)",0,4,Asteroid Stream
-dynamic_asteroids,da_enableInSimulation,Включать в симуляторе,Boolean,true,,Активность потока астероидов в тестах симулятора ([/] переключение; Shift +/- лимит; Ctrl +/- скорость; [L] мегалит),,,Asteroid Stream
-dynamic_asteroids,da_header_field,Плотность и Кинетика,Header,Параметры поля (применяются при Профиле 0: Свой),,,,,Asteroid Stream
-dynamic_asteroids,da_minFieldRocks,Мин. число камней в поясе,Int,140,,Минимальный лимит астероидов в потоке (при Профиле 0),50,1000,Asteroid Stream
-dynamic_asteroids,da_maxFieldRocks,Макс. число камней в поясе,Int,560,,Максимальный лимит астероидов в потоке (при Профиле 0),100,2000,Asteroid Stream
-dynamic_asteroids,da_fieldSurgeSpeed,Базовая скорость потока,Double,600.0,,Скорость движения астероидов (ед/сек). Выше 600 повышает опасность тарана,300.0,5000.0,Asteroid Stream
-dynamic_asteroids,da_asteroidCollisionDamageMult,Множитель урона от тарана,Double,1.2,,Множитель урона при столкновении астероидов с кораблями (в профилях 1=0.42x / 2=1.2x / 3=2.16x / 4=4.2x),0.1,5.0,Asteroid Stream
-dynamic_asteroids,da_beamWidth,Ширина коридора лавины,Double,650.0,,Ширина фронта движения астероидов (ед),200.0,1500.0,Asteroid Stream
-dynamic_asteroids,da_asteroidLifespan,Время жизни астероидов (сек),Double,60.0,,Время до плавного затухания астероида (сек). В профилях 1-4 задается автоматически (Кинематограф 75с / Баланс 60с / Шторм 45с / Хаос 35с). Ползунок активен при Профиле 0: Свой.,5.0,180.0,Asteroid Stream
-dynamic_asteroids,da_header_megaliths,Одиночные Мегалиты,Header,Колоссальные глыбы и прямой полет,,,,,Asteroid Stream
-dynamic_asteroids,da_enableMegalithBoulders,Включить одиночные мегалиты,Boolean,true,,Спавн колоссальных астероидов-мегалитов (как на скриншоте),,,Asteroid Stream
-dynamic_asteroids,da_maxMegaliths,Макс. число мегалитов в бою,Int,25,,Максимальное число одновременно присутствующих гигантских глыб на поле боя (по умолчанию 25),1,60,Asteroid Stream
-dynamic_asteroids,da_megalithMinSpeed,Мин. скорость мегалита,Double,45.0,,Нижняя граница скорости движения гигантских глыб (по умолчанию 45 ед/сек),15.0,300.0,Asteroid Stream
-dynamic_asteroids,da_megalithMaxSpeed,Макс. скорость мегалита,Double,70.0,,Верхняя граница скорости движения гигантских глыб (по умолчанию 70 ед/сек),25.0,500.0,Asteroid Stream
-dynamic_asteroids,da_megalithSpeed,Базовая скорость мегалита,Double,60.0,,Базовая скорость гигантской глыбы (в баланс-режиме 60 ед/сек; кино 40; шторм 110; хаос 210),15.0,600.0,Asteroid Stream
-dynamic_asteroids,da_megalithSpawnInterval,Интервал мегалитов (сек),Double,42.0,,Средняя пауза между пролетом гигантских глыб (30-60 сек),15.0,180.0,Asteroid Stream
-dynamic_asteroids,da_megalithMinRadius,Мин. радиус мегалита,Double,125.0,,Минимальный радиус глыбы (ед). Для сравнения: крейсер имеет радиус около 120-140,60.0,300.0,Asteroid Stream
-dynamic_asteroids,da_megalithMaxRadius,Макс. радиус мегалита,Double,550.0,,Максимальный радиус глыбы (ед). Колоссальный планетоид размером с космическую станцию (диаметр до 1100 ед),200.0,800.0,Asteroid Stream
-dynamic_asteroids,da_enableDeploymentSafety,Защита при старте боя,Boolean,true,,Полная защита кораблей от таранного урона астероидов в первые секунды боя и в зонах развертывания флота,,,Asteroid Stream
-dynamic_asteroids,da_deploymentSafetyDuration,Длительность защиты старта (сек),Double,7.0,,Время действия защитных дефлекторов при развертывании флота в начале боя,0.0,30.0,Asteroid Stream
-dynamic_asteroids,da_shieldMagnetToggleKey,Клавиша магнита щита,Keycode,20,,Горячая клавиша для переключения притяжения ценных находок щитом (ВКЛ/ВЫКЛ. По умолчанию: T),,,Asteroid Stream
-dynamic_asteroids,da_megalithDerelictDropChance,Шанс остова из мегалита,Double,0.001,,"Шанс обнаружить замурованный остов корабля при личном разрушении мегалита игроком (0.001 = 0.1 проц, 1 на 1000)",0.0,0.05,Asteroid Stream
-dynamic_asteroids,da_header_easter_eggs,Пасхалки и Заброшенные объекты,Header,Секретные находки в потоке метеоров,,,,,Asteroid Stream
-dynamic_asteroids,da_playerKillResourceDropChance,Шанс ресурсов при сбитии камня,Double,0.002,,Шанс выпадения тайника Домена или зонда при личном уничтожении астероида кораблем игрока (0.002 = 0.2 проц; кулдаун 60с; макс 0.05 = 5 проц),0.0,0.05,Asteroid Stream
-dynamic_asteroids,da_playerKillFighterDropChance,Шанс истребителя при сбитии камня,Double,0.0005,,Шанс обнаружения законсервированного истребителя при личном уничтожении астероида кораблем игрока (0.0005 = 0.05 проц; кулдаун 60с; макс 0.02 = 2 проц),0.0,0.02,Asteroid Stream
-dynamic_asteroids,da_derelictSpawnChance,Шанс корабля-остова,Double,0.015,,Шанс спавна дрейфующего остова на волну (0.015 = 1.5 проц; макс 0.15 = 15 проц для сохранения атмосферы. В профилях 1-4 выставляется автоматически),0.0,0.15,Asteroid Stream
-dynamic_asteroids,da_debrisEasterEggChance,Шанс обломков и цистерн,Double,0.04,,Шанс спавна древних двигателей и взрывоопасных цистерн (0.04 = 4.0 проц; макс 0.40 = 40 проц),0.0,0.40,Asteroid Stream
-dynamic_asteroids,da_resourceEasterEggChance,Шанс ценных контейнеров,Double,0.02,,"Шанс спавна зондов Домена, тайников, криокапсул и чипов истребителей (0.02 = 2.0 проц; макс 0.15 = 15 проц)",0.0,0.15,Asteroid Stream
-dynamic_asteroids,da_easterEggSpeed,Скорость дрейфа находок,Double,400.0,,Скорость дрейфа полезных находок и остовов (ед/сек). Меньшая скорость облегчает перехват,100.0,1500.0,Asteroid Stream
-dynamic_asteroids,da_easterEggMagnetStrength,Мощность луча щитов,Double,3000.0,,Ускорение (ед/сек2) притяжения ценных находок активными щитами кораблей игрока (0 = отключено),0.0,8000.0,Asteroid Stream
-dynamic_asteroids,da_derelictRescueHoldTime,Время стабилизации (сек),Double,60.0,,Время удержания щитов вблизи дрейфующего остова для завершения его эвакуации (60 сек),10.0,180.0,Asteroid Stream
-dynamic_asteroids,da_derelictRescueChance,Шанс успешной стабилизации,Double,1.0,,Вероятность передачи спасенного корабля во флот после боя (1.0 = 100 проц),0.1,1.0,Asteroid Stream
-dynamic_asteroids,da_header_trails,Шлейфы и Частицы,Header,Визуальные эффекты пыли,,,,,Asteroid Stream
-dynamic_asteroids,da_enableParticleTrails,Включить шлейфы астероидов,Boolean,true,,Генерация пылевого хвоста за быстрыми астероидами (красиво в бою),,,Asteroid Stream
-dynamic_asteroids,da_particleTrailChance,Шанс шлейфа на астероид,Double,0.20,,Доля астероидов со шлейфом (0.20 = 20 проц),0.0,1.0,Asteroid Stream
-dynamic_asteroids,da_header_space,Открытый Космос,Header,Параметры редких шальных метеоров,,,,,Asteroid Stream
-dynamic_asteroids,da_openSpaceMinRocks,Мин. число шальных камней,Int,3,,Нижний лимит метеоров вне поясов астероидов,1,15,Asteroid Stream
-dynamic_asteroids,da_openSpaceMaxRocks,Макс. число шальных камней,Int,7,,Верхний лимит метеоров вне поясов астероидов,2,30,Asteroid Stream
-dynamic_asteroids,da_openSpaceMinDelay,Мин. задержка спавна (сек),Double,2.0,,Минимальная пауза между одиночными метеорами,0.5,10.0,Asteroid Stream
-dynamic_asteroids,da_openSpaceMaxDelay,Макс. задержка спавна (сек),Double,5.5,,Максимальная пауза между одиночными метеорами,1.0,20.0,Asteroid Stream
-dynamic_asteroids,da_openSpaceEasterEggMult,Шанс находок в чистом космосе,Double,0.14,,Множитель частоты редких находок и остовов вне поясов (0.14 = в 7 раз реже пояса астероидов. 0.0 = только метеоры),0.0,0.50,Asteroid Stream
-dynamic_asteroids,da_header_stations,Оборона Космических Станций,Header,Силовой купол и защита от тарана,,,,,Fleet AI Reaction
-dynamic_asteroids,da_enableStationDeflectionDome,Силовой купол обтекания станции,Boolean,true,,"Голографический дефлекторный купол станций: все астероиды плавно огибают станцию, оставляя тихую зону позади",,,Fleet AI Reaction
-dynamic_asteroids,da_stationDomeMargin,Запас радиуса купола (ед),Double,140.0,,Дистанция защитного купола за пределами крайних модулей станции (по умолчанию 140 ед),50.0,400.0,Fleet AI Reaction
-dynamic_asteroids,da_enableStationAsteroidProtection,Защита станций от астероидов,Boolean,true,,Защитный контур станций: отклоняет приближающиеся мегалиты и снижает урон от столкновений на 98 проц,,,Fleet AI Reaction
-dynamic_asteroids,da_stationAsteroidDamageMult,Множитель урона по станциям,Double,0.02,,"Коэффициент урона от тарана астероидами по модулям космических станций (0.02 = 2 проц урона, 98 проц защита)",0.0,0.50,Fleet AI Reaction
-dynamic_asteroids,da_header_ai,Тактика Флота и ИИ,Header,Реакция флота на угрозы тарана,,,,,Fleet AI Reaction
-dynamic_asteroids,da_enableMicroDodge,Микро-маневры уклонения ИИ,Boolean,true,,Корабли ИИ аккуратно отворачивают в сторону при угрозе лобового тарана астероидом. [Эффект: высокий],,,Fleet AI Reaction
-dynamic_asteroids,da_enableShieldReaction,Подъем щитов против тарана,Boolean,true,,"ИИ поднимает щит, если не успевает уйти от столкновения [Эффект: высокий]",,,Fleet AI Reaction
-dynamic_asteroids,da_enableEarlySnipeEvasion,Упреждающий уход от снайп-волн,Boolean,true,,ИИ заранее реагирует на прицельные астероидные залпы в свою сторону,,,Fleet AI Reaction
-dynamic_asteroids,da_targetedSnipeChance,Шанс прицельной волны в корабль,Double,0.05,,"Шанс того, что поток астероидов будет нацелен прямо в координаты корабля (0.05 = 5 проц)",0.0,0.5,Fleet AI Reaction
-dynamic_asteroids,da_header_pd,ПРО / Оборона против камней,Header,Стрельба лазеров и кинетики по астероидам,,,,,Fleet AI Reaction
-dynamic_asteroids,da_enablePDTargeting,Стрельба ПРО по астероидам,Boolean,true,,Орудия ПРО перехватывают опасные астероиды. Внимание: тратит поток орудий! [Эффект: высокий],,,Fleet AI Reaction
-dynamic_asteroids,da_pdCriticalThreatsOnly,Огонь только по критическим,Boolean,true,,ПРО стреляет только по астероидам на гарантированной траектории удара. [Эффект: высокий],,,Fleet AI Reaction
-dynamic_asteroids,da_enablePDFluxSafety,Защита от перегрузки по флаксу,Boolean,true,,Автоматический запрет огня ПРО по камням при высоком уровне флакса в пылу перестрелки,,,Fleet AI Reaction
-dynamic_asteroids,da_pdMaxFluxThreshold,Порог флакса для отключения ПРО,Double,0.75,,Доля емкости флакса (0.75 = 75 проц. 1.0 = никогда не отключать),0.20,1.0,Fleet AI Reaction
-dynamic_asteroids,da_asteroidHealthMult,Прочность камней (множитель),Double,0.51,,Прочность астероидов (0.51 = 51 проц. Ниже - легче сбивать),0.1,2.0,Fleet AI Reaction
-dynamic_asteroids,da_pdAsteroidDamageMult,Множитель урона ПРО по камням,Double,8.0,,Бонусный урон орудий ПРО по астероидам (в пресетах 1-4 зафиксирован на x8; в Свой от 1.0 до 30.0),1.0,30.0,Fleet AI Reaction
-dynamic_asteroids,da_header_ai_perf,Оптимизация ИИ,Header,Параметры сканирования угроз,,,,,Fleet AI Reaction
-dynamic_asteroids,da_aiMinThreatVelocity,Мин. скорость опасного камня,Double,200.0,,Порог относительной скорости для тревоги радара (ед/сек),100.0,600.0,Fleet AI Reaction
-dynamic_asteroids,da_aiLookaheadTime,Время прогноза тарана (сек),Double,1.25,,Горизонт времени упреждения столкновения для расчетов ИИ,0.5,2.5,Fleet AI Reaction
+dynamic_asteroids,da_header_lang,Language,Header,Language of the mod messages,,,,,Asteroid Stream
+dynamic_asteroids,da_language,Mod language,Radio,ru,"en,ru","Language of combat messages, HUD and notifications. This button is the main language source. Applies right after you press Save.",,,Asteroid Stream
+dynamic_asteroids,da_lang_note,Note,Text,"The settings page text is loaded from a file once at startup, so it stays in English in this build. In-game messages are in Russian by default; use the switch above to change them.",,,,,Asteroid Stream
+dynamic_asteroids,da_header_sim,Presets and Simulation,Header,Stream and mode parameters,,,,,Asteroid Stream
+dynamic_asteroids,da_activePreset,Active preset,Int,2,,"0=Custom (all sliders manual); 1=Cinematic (70-280 rocks / 400 speed / 0.5 percent derelicts / 1.0 percent loot / 40 speed megalith); 2=Balanced [Default] (140-560 rocks / 600 speed / 1.5 percent derelicts / 2.0 percent loot / 45 speed megalith, range 30-60); 3=Storm (210-700 rocks / 1200 speed / 3.5 percent derelicts / 4.0 percent loot / 110 speed megalith); 4=Chaos [High risk / High reward] (350-700 rocks / 3000 speed / 7.0 percent derelicts / 8.0 percent loot / 210 speed megalith)",0,4,Asteroid Stream
+dynamic_asteroids,da_directorCycleMode,Director cycle mode,Int,0,,0=Living cycles (torrent and bursts alternate); 1=Continuous torrent; 2=Waves with lulls,0,2,Asteroid Stream
+dynamic_asteroids,da_enableInSimulation,Enable in simulation,Boolean,true,,Asteroid stream in simulator tests ([/] toggle; Shift +/- limit; Ctrl +/- speed; [L] megalith),,,Asteroid Stream
+dynamic_asteroids,da_header_field,Density and Kinetics,Header,Field parameters (used when preset is 0: Custom),,,,,Asteroid Stream
+dynamic_asteroids,da_minFieldRocks,Min rocks per stream,Int,140,,Minimum number of asteroids in the stream (at preset 0),50,1000,Asteroid Stream
+dynamic_asteroids,da_maxFieldRocks,Max rocks per stream,Int,560,,Maximum number of asteroids in the stream (at preset 0),100,2000,Asteroid Stream
+dynamic_asteroids,da_fieldSurgeSpeed,Base stream speed,Double,600.0,,Asteroid speed (units per second). Above 600 ramming becomes much more dangerous,300.0,5000.0,Asteroid Stream
+dynamic_asteroids,da_asteroidCollisionDamageMult,Ram damage multiplier,Double,1.2,,Damage multiplier when asteroids hit ships (presets 1=0.42x / 2=1.2x / 3=2.16x / 4=4.2x),0.1,5.0,Asteroid Stream
+dynamic_asteroids,da_beamWidth,Avalanche corridor width,Double,650.0,,Width of the asteroid front (units),200.0,1500.0,Asteroid Stream
+dynamic_asteroids,da_asteroidLifespan,Asteroid lifespan (sec),Double,60.0,,Time until an asteroid fades out (seconds). Presets 1-4 set it automatically (Cinematic 75 sec / Balanced 60 sec / Storm 45 sec / Chaos 35 sec). The slider is active at preset 0: Custom.,5.0,180.0,Asteroid Stream
+dynamic_asteroids,da_header_megaliths,Single Megaliths,Header,Colossal boulders and straight flight,,,,,Asteroid Stream
+dynamic_asteroids,da_enableMegalithBoulders,Enable single megaliths,Boolean,true,,Spawn colossal megalith asteroids (as on the screenshot),,,Asteroid Stream
+dynamic_asteroids,da_maxMegaliths,Max megaliths per battle,Int,25,,Maximum number of giant boulders present at the same time (default 25),1,60,Asteroid Stream
+dynamic_asteroids,da_megalithMinSpeed,Min megalith speed,Double,45.0,,Lower bound of giant boulder speed (default 45 units per second),15.0,300.0,Asteroid Stream
+dynamic_asteroids,da_megalithMaxSpeed,Max megalith speed,Double,70.0,,Upper bound of giant boulder speed (default 70 units per second),25.0,500.0,Asteroid Stream
+dynamic_asteroids,da_megalithSpeed,Base megalith speed,Double,60.0,,Base speed of a giant boulder (balanced 60 units per second; cinematic 40; storm 110; chaos 210),15.0,600.0,Asteroid Stream
+dynamic_asteroids,da_megalithSpawnInterval,Megalith interval (sec),Double,42.0,,Average pause between giant boulder passes (30-60 sec),15.0,180.0,Asteroid Stream
+dynamic_asteroids,da_megalithMinRadius,Min megalith radius,Double,125.0,,Minimum boulder radius (units). For comparison: a cruiser is about 120-140,60.0,300.0,Asteroid Stream
+dynamic_asteroids,da_megalithMaxRadius,Max megalith radius,Double,550.0,,Maximum boulder radius (units). A colossal planetoid the size of a station (up to 1100 units across),200.0,800.0,Asteroid Stream
+dynamic_asteroids,da_enableDeploymentSafety,Deployment protection,Boolean,true,,Full protection of ships from ramming damage in the first seconds of battle and inside deployment zones,,,Asteroid Stream
+dynamic_asteroids,da_deploymentSafetyDuration,Deployment protection time (sec),Double,7.0,,How long the deflector protection lasts while the fleet is deploying at battle start,0.0,30.0,Asteroid Stream
+dynamic_asteroids,da_shieldMagnetToggleKey,Shield magnet key,Keycode,20,,Hotkey that toggles shield attraction of loot and derelicts (ON/OFF. Default: T),,,Asteroid Stream
+dynamic_asteroids,da_megalithDerelictDropChance,Derelict from megalith chance,Double,0.001,,"Chance to find a derelict hull inside a megalith when the player personally destroys it (0.001 = 0.1 percent, 1 in 1000)",0.0,0.05,Asteroid Stream
+dynamic_asteroids,da_header_easter_eggs,Easter Eggs and Derelicts,Header,Secret finds in the meteor stream,,,,,Asteroid Stream
+dynamic_asteroids,da_playerKillResourceDropChance,Resource drop from rock kill,Double,0.005,,Chance that a Domain cache or probe drops when the player ship destroys an asteroid (0.005 = 0.5 percent; max 0.05 = 5 percent),0.0,0.05,Asteroid Stream
+dynamic_asteroids,da_playerKillFighterDropChance,Fighter drop from rock kill,Double,0.001,,Chance to find a preserved fighter when the player ship destroys an asteroid (0.001 = 0.1 percent; max 0.02 = 2 percent),0.0,0.02,Asteroid Stream
+dynamic_asteroids,da_derelictSpawnChance,Derelict ship chance,Double,0.015,,Chance that a drifting derelict spawns per wave (0.015 = 1.5 percent; max 0.15 = 15 percent. Presets 1-4 set it automatically),0.0,0.15,Asteroid Stream
+dynamic_asteroids,da_debrisEasterEggChance,Debris and tank chance,Double,0.04,,Chance to spawn ancient engines and explosive fuel tanks (0.04 = 4 percent; max 0.40 = 40 percent),0.0,0.40,Asteroid Stream
+dynamic_asteroids,da_resourceEasterEggChance,Valuable container chance,Double,0.02,,"Chance to spawn Domain probes, caches, cryopods and fighter chips (0.02 = 2 percent; max 0.15 = 15 percent)",0.0,0.15,Asteroid Stream
+dynamic_asteroids,da_otherEasterEggChance,Other easter egg chance,Double,0.06,,"Chance of other finds in the stream (caches, probes, cryopods, fighter chips). 0.06 = 6 percent",0.0,0.5,Asteroid Stream
+dynamic_asteroids,da_easterEggSpeed,Drift speed of finds,Double,400.0,,Drift speed of useful finds and derelicts (units per second). Lower speed makes them easier to catch,100.0,1500.0,Asteroid Stream
+dynamic_asteroids,da_easterEggMagnetStrength,Shield beam strength,Double,3000.0,,Acceleration (units per second squared) at which player shields pull valuable finds (0 = disabled),0.0,8000.0,Asteroid Stream
+dynamic_asteroids,da_derelictRescueHoldTime,Stabilisation time (sec),Double,60.0,,How long the shield must be held near a derelict to evacuate it (60 sec),10.0,180.0,Asteroid Stream
+dynamic_asteroids,da_derelictRescueChance,Stabilisation success chance,Double,1.0,,Chance that a rescued ship joins your fleet after battle (1.0 = 100 percent),0.1,1.0,Asteroid Stream
+dynamic_asteroids,da_header_trails,Trails and Particles,Header,Dust visual effects,,,,,Asteroid Stream
+dynamic_asteroids,da_enableParticleTrails,Asteroid trails,Boolean,true,,Dust tails behind fast asteroids (looks good in battle),,,Asteroid Stream
+dynamic_asteroids,da_particleTrailChance,Trail chance per asteroid,Double,0.20,,Share of asteroids that get a trail (0.20 = 20 percent),0.0,1.0,Asteroid Stream
+dynamic_asteroids,da_header_space,Open Space,Header,Rare stray meteor parameters,,,,,Asteroid Stream
+dynamic_asteroids,da_openSpaceMinRocks,Min stray rocks,Int,3,,Lower limit of meteors outside asteroid belts,1,15,Asteroid Stream
+dynamic_asteroids,da_openSpaceMaxRocks,Max stray rocks,Int,7,,Upper limit of meteors outside asteroid belts,2,30,Asteroid Stream
+dynamic_asteroids,da_openSpaceMinDelay,Min spawn delay (sec),Double,2.0,,Minimum pause between single meteors,0.5,10.0,Asteroid Stream
+dynamic_asteroids,da_openSpaceMaxDelay,Max spawn delay (sec),Double,5.5,,Maximum pause between single meteors,1.0,20.0,Asteroid Stream
+dynamic_asteroids,da_openSpaceEasterEggMult,Find chance in deep space,Double,0.14,,Multiplier for rare finds and derelicts outside belts (0.14 = about 7 times rarer than in belts. 0.0 = meteors only),0.0,0.50,Asteroid Stream
+dynamic_asteroids,da_enableOpenSpaceMegaliths,Open space megaliths,Boolean,true,,Allow colossal megaliths to appear in deep space outside asteroid belts,,,Asteroid Stream
+dynamic_asteroids,da_enableOpenSpaceSwarm,Open space swarms,Boolean,true,,Allow rare asteroid swarms in deep space outside asteroid belts,,,Asteroid Stream
+dynamic_asteroids,da_openSpaceSwarmChance,Open space swarm chance,Double,0.12,,Chance that a deep space swarm appears per interval (0.12 = 12 percent),0.0,0.5,Asteroid Stream
+dynamic_asteroids,da_header_stations,Station Defence,Header,Force dome and ram protection,,,,,Fleet AI Reaction
+dynamic_asteroids,da_enableStationDeflectionDome,Station force dome,Boolean,true,,Holographic deflection dome around stations: asteroids smoothly flow around it and leave a calm zone behind,,,Fleet AI Reaction
+dynamic_asteroids,da_stationDomeMargin,Dome radius margin (units),Double,140.0,,Distance of the dome beyond the outermost station modules (default 140 units),50.0,400.0,Fleet AI Reaction
+dynamic_asteroids,da_enableStationAsteroidProtection,Station asteroid protection,Boolean,true,,Station protection field: deflects incoming megaliths and reduces collision damage by 98 percent,,,Fleet AI Reaction
+dynamic_asteroids,da_stationAsteroidDamageMult,Station damage multiplier,Double,0.02,,"Damage factor for asteroid ramming against station modules (0.02 = 2 percent damage, 98 percent protection)",0.0,0.50,Fleet AI Reaction
+dynamic_asteroids,da_header_ai,Fleet Tactics and AI,Header,Fleet reaction to ramming threats,,,,,Fleet AI Reaction
+dynamic_asteroids,da_enableMicroDodge,AI micro evasion,Boolean,true,,AI ships carefully step aside when a head-on asteroid hit is coming. [Effect: high],,,Fleet AI Reaction
+dynamic_asteroids,da_enableShieldReaction,Raise shields against ram,Boolean,true,,AI raises its shield if it cannot move out of the collision course [Effect: high],,,Fleet AI Reaction
+dynamic_asteroids,da_enableEarlySnipeEvasion,Early dodge of aimed waves,Boolean,true,,AI reacts in advance to aimed asteroid volleys coming at it,,,Fleet AI Reaction
+dynamic_asteroids,da_targetedSnipeChance,Aimed wave at ship chance,Double,0.05,,Chance that the asteroid stream is aimed right at a ship position (0.05 = 5 percent),0.0,0.5,Fleet AI Reaction
+dynamic_asteroids,da_header_pd,Point Defence against Rocks,Header,Lasers and kinetics firing at asteroids,,,,,Fleet AI Reaction
+dynamic_asteroids,da_enablePDTargeting,PD fire at asteroids,Boolean,true,,Point defence intercepts dangerous asteroids. Attention: it spends weapon flux! [Effect: high],,,Fleet AI Reaction
+dynamic_asteroids,da_pdCriticalThreatsOnly,Critical threats only,Boolean,true,,PD fires only at asteroids on a guaranteed impact course. [Effect: high],,,Fleet AI Reaction
+dynamic_asteroids,da_enablePDFluxSafety,Flux safety for PD,Boolean,true,,Blocks PD fire at rocks while flux is high in the middle of a firefight,,,Fleet AI Reaction
+dynamic_asteroids,da_pdMaxFluxThreshold,Flux threshold for PD cut-off,Double,0.75,,Flux level share at which PD stops firing at rocks (0.75 = 75 percent. 1.0 = never stop),0.20,1.0,Fleet AI Reaction
+dynamic_asteroids,da_asteroidHealthMult,Rock durability multiplier,Double,0.51,,Asteroid durability (0.51 = 51 percent. Lower means easier to shoot down),0.1,2.0,Fleet AI Reaction
+dynamic_asteroids,da_pdAsteroidDamageMult,PD damage multiplier,Double,8.0,,Bonus PD damage against asteroids (presets 1-4 keep it at x8; Custom allows 1.0 to 30.0),1.0,30.0,Fleet AI Reaction
+dynamic_asteroids,da_header_ai_perf,AI Optimisation,Header,Threat scanning parameters,,,,,Fleet AI Reaction
+dynamic_asteroids,da_aiMinThreatVelocity,Min dangerous rock speed,Double,200.0,,Relative speed threshold for a radar warning (units per second),100.0,600.0,Fleet AI Reaction
+dynamic_asteroids,da_aiLookaheadTime,Ram prediction time (sec),Double,1.25,,How far ahead the AI predicts a collision,0.5,2.5,Fleet AI Reaction

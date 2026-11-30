@@ -93,6 +93,7 @@ import java.util.EnumSet;
 import com.fs.starfarer.api.campaign.BaseCampaignEventListener;
 
 import lunalib.lunaSettings.LunaSettings;
+import lunalib.lunaSettings.LunaSettingsListener;
 
 import com.fs.starfarer.api.combat.EngagementResultAPI;
 
@@ -124,7 +125,12 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
 
     // Configurable compilation flags
 
-    private static final boolean IS_RUSSIAN = true;
+    /**
+     * Язык мода. НЕ final: иначе ecj сворачивает тернарные выражения на этапе компиляции
+     * и вторая языковая ветка вырезается из jar. Значение берётся из
+     * data/config/dynamic_asteroids_settings.json ("language": "en" | "ru") через applyLanguageSetting().
+     */
+    public static boolean IS_RUSSIAN = true;
 
     private static final float DEFAULT_STREAM_SPEED = 600.0f;
 
@@ -137,39 +143,37 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
     }
 
     public enum FigureType {
-        LANCE_BEAM(
-            IS_RUSSIAN ? "Метеоритный луч" : "Meteor Lance",
-            IS_RUSSIAN ? "Плотный гиперзвуковой луч прорезает сектор" : "Dense hypervelocity beam cutting through the sector"
-        ),
-        COMET_SWARM(
-            IS_RUSSIAN ? "Кометный рой" : "Comet Swarm",
-            IS_RUSSIAN ? "Огромное плотное скопление астероидов" : "Massive dense cloud of tumbling asteroids"
-        ),
-        DUAL_RAILS(
-            IS_RUSSIAN ? "Двойные рельсы" : "Dual Rails",
-            IS_RUSSIAN ? "Два параллельных луча зажимают сектор" : "Twin parallel streams squeezing the combat zone"
-        ),
-        EXPANDING_FAN(
-            IS_RUSSIAN ? "Веерный залп" : "Expanding Fan",
-            IS_RUSSIAN ? "Конический веерный шквал астероидов" : "Spreading conical salvo of asteroids"
-        ),
-        HEAVY_MEGALITHS(
-            IS_RUSSIAN ? "Пакет мегалитов" : "Megalith Pack",
-            IS_RUSSIAN ? "Залп колоссальных мегалитов тяжелого класса" : "Salvo of colossal behemoth-class asteroids"
-        );
+        // Русское и английское имя лежат рядом; выбор идёт в геттерах по текущему языку,
+        // поэтому смена языка в LunaLib подхватывается сразу, без перезапуска боя.
+        LANCE_BEAM("Метеоритный луч", "Плотный гиперзвуковой луч прорезает сектор",
+                   "Meteor Lance", "Dense hypervelocity beam cutting through the sector"),
+        COMET_SWARM("Кометный рой", "Огромное плотное скопление астероидов",
+                    "Comet Swarm", "Massive dense cloud of tumbling asteroids"),
+        DUAL_RAILS("Двойные рельсы", "Два параллельных луча зажимают сектор",
+                   "Dual Rails", "Twin parallel streams squeezing the combat zone"),
+        EXPANDING_FAN("Веерный залп", "Конический веерный шквал астероидов",
+                      "Expanding Fan", "Spreading conical salvo of asteroids"),
+        HEAVY_MEGALITHS("Пакет мегалитов", "Залп колоссальных мегалитов тяжелого класса",
+                        "Megalith Pack", "Salvo of colossal behemoth-class asteroids");
 
-        private final String displayName;
+        private final String ruName;
 
-        private final String description;
-        FigureType(String displayName, String description) {
-            this.displayName = displayName;
-            this.description = description;
+        private final String ruDesc;
 
+        private final String enName;
+
+        private final String enDesc;
+
+        FigureType(String ruName, String ruDesc, String enName, String enDesc) {
+            this.ruName = ruName;
+            this.ruDesc = ruDesc;
+            this.enName = enName;
+            this.enDesc = enDesc;
         }
 
-        public String getDisplayName() { return displayName; }
+        public String getDisplayName() { return IS_RUSSIAN ? ruName : enName; }
 
-        public String getDescription() { return description; }
+        public String getDescription() { return IS_RUSSIAN ? ruDesc : enDesc; }
 
     }
 
@@ -253,12 +257,9 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
 
     private float asteroidCollisionDamageMult = 1.20f;
 
-    private float playerKillResourceDropChance = 0.002f;
-    private float playerKillFighterDropChance = 0.0005f;
-    private float asteroidCheckTimer = 0f;
-    private static final float ASTEROID_CHECK_INTERVAL = 0.20f;
-    private float lastSmallAsteroidDropTime = -100.0f;
-    private static final float SMALL_ASTEROID_DROP_COOLDOWN = 60.0f;
+    private float playerKillResourceDropChance = 0.005f;
+
+    private float playerKillFighterDropChance = 0.001f;
 
     // Solitary Giant Megalith Boulders & Arc Flight
     private boolean enableMegalithBoulders = true;
@@ -530,6 +531,7 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
 
     public void init(CombatEngineAPI engine) {
         this.engine = engine;
+        applyLanguageSetting();
         this.active = false;
         this.totalCombatTime = 0f;
         this.backgroundSpawnTimer = 0f;
@@ -540,8 +542,6 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
         this.notifyTimer = 0f;
         this.simulationHintShown = false;
         this.trailTickTimer = 0f;
-        this.asteroidCheckTimer = 0f;
-        this.lastSmallAsteroidDropTime = -100.0f;
         this.megalithsPreSeeded = false;
         this.currentMegalithCount = 0;
         this.battleTargetMegaliths = 8 + random.nextInt(9);
@@ -578,11 +578,9 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
         this.activeOtherEasterEggs = 0;
         this.campaignListenerRegistered = false;
         this.activeEasterEggEntities.clear();
-        if (Global.getSector() != null && !DerelictRecoveryCampaignListener.pendingDeliveries.isEmpty()) {
+        if (Global.getSector() != null && DerelictRecoveryCampaignListener.hasPendingDeliveries()) {
             DerelictRecoveryCampaignListener.ensureRegistered();
             DerelictRecoveryCampaignListener.deliverPendingDeliveriesNow();
-        } else {
-            DerelictRecoveryCampaignListener.clearQueue();
         }
         if (engine != null && !engine.isSimulation() && engine.isInCampaign() && Global.getSector() != null) {
             DerelictRecoveryCampaignListener.ensureRegistered();
@@ -953,6 +951,92 @@ public class DynamicAsteroidsCombatPlugin extends BaseEveryFrameCombatPlugin imp
 
         }
 
+    }
+
+    /**
+     * Определяет язык мода. Порядок: настройка LunaLib "da_language" -> ключ "language"
+     * в data/config/dynamic_asteroids_settings.json -> текущее значение.
+     * Вызывается при старте игры, при загрузке сейва, в начале боя и по кнопке Save в LunaLib.
+     */
+    public static void applyLanguageSetting() {
+        String lang = null;
+        String source = "default";
+
+        try {
+            if (Global.getSettings().getModManager().isModEnabled("lunalib")) {
+                String luna = LunaSettings.getString(MOD_ID, "da_language");
+                if (luna != null && !luna.trim().isEmpty()) {
+                    lang = luna;
+                    source = "lunalib";
+                }
+            }
+        } catch (Throwable t) {
+            // LunaLib ещё не готова или ключа нет — идём к файлу настроек
+        }
+
+        if (lang == null) {
+            try {
+                JSONObject cfg = Global.getSettings().loadJSON(SETTINGS_PATH);
+                if (cfg != null) {
+                    String fileLang = cfg.optString("language", "");
+                    if (fileLang != null && !fileLang.trim().isEmpty()) {
+                        lang = fileLang;
+                        source = "settings.json";
+                    }
+                }
+            } catch (Throwable t) {
+                // битый JSON — оставляем текущий язык
+            }
+        }
+
+        if (lang == null) {
+            ensureLanguageListener();
+            return;
+        }
+
+        IS_RUSSIAN = !lang.trim().toLowerCase().startsWith("en");
+        Global.getLogger(DynamicAsteroidsCombatPlugin.class).info(
+                "Dynamic Asteroids: language='" + lang.trim() + "' from " + source + " -> " + (IS_RUSSIAN ? "RU" : "EN"));
+
+        ensureLanguageListener();
+    }
+
+    /**
+     * Подписка на сохранение настроек LunaLib: после нажатия Save язык применяется сразу,
+     * без перезапуска игры. Регистрируется один раз.
+     */
+    public static void ensureLanguageListener() {
+        if (languageListenerRegistered) return;
+        try {
+            if (!Global.getSettings().getModManager().isModEnabled("lunalib")) return;
+            if (LunaSettings.hasSettingsListenerOfClass(LanguageListener.class)) {
+                languageListenerRegistered = true;
+                return;
+            }
+            LunaSettings.addSettingsListener(new LanguageListener());
+            languageListenerRegistered = true;
+        } catch (Throwable t) {
+            // попробуем при следующем вызове
+        }
+    }
+
+    private static boolean languageListenerRegistered = false;
+
+    public static class LanguageListener implements LunaSettingsListener {
+        @Override
+        public void settingsChanged(String modID) {
+            if (!MOD_ID.equals(modID)) return;
+            applyLanguageSetting();
+            // Применяем и остальные настройки этого мода сразу после Save (без перезапуска боя).
+            DynamicAsteroidsCombatPlugin current = instance;
+            if (current != null) {
+                try {
+                    current.refreshLunaSettings();
+                } catch (Throwable t) {
+                    // не мешаем игре, если бой уже завершился
+                }
+            }
+        }
     }
 
     private void loadSettings() {
@@ -1672,12 +1756,8 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
 
         advanceDetectionSound(amount);
         updateStationDomes(amount);
-        lunaCheckTimer += amount;
-        if (lunaCheckTimer >= 0.5f) {
-            lunaCheckTimer = 0f;
-            refreshLunaSettings();
-
-        }
+        // Настройки LunaLib больше не опрашиваются из боя: LunaLib сама сообщает о сохранении
+        // (см. LanguageListener.settingsChanged), поэтому нет ни 100 вызовов в секунду, ни спама в логе.
 
         // Process Combat Hotkeys (Active in campaign battles and simulator):
         if (magnetToggleCooldown > 0f) {
@@ -2348,7 +2428,7 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
         advanceAIAvoidance(amount);
 
         // Advance Easter Eggs (Derelicts, Caches, Probes, Tanks)
-        checkPlayerDestroyedAsteroids(amount);
+        checkPlayerDestroyedAsteroids();
         if (activeEasterEggEntities != null && !activeEasterEggEntities.isEmpty()) {
             for (int i = activeEasterEggEntities.size() - 1; i >= 0; i--) {
                 CombatEntityAPI egg = activeEasterEggEntities.get(i);
@@ -4974,14 +5054,6 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
         for (int i = 0; i < threats.size(); i++) {
             CombatEntityAPI ast = threats.get(i);
             if (ast == null || ast.isExpired()) continue;
-
-            // Point Defense must NEVER target colossal megaliths or easter eggs (wastes flux/ammo)
-            if (ast.getCustomData().containsKey("DA_IS_MEGALITH") || 
-                ast.getCustomData().containsKey("IS_EASTER_EGG") || 
-                ast.getCollisionRadius() >= 120.0f) {
-                continue;
-            }
-
             Vector2f aLoc = ast.getLocation();
             Vector2f aVel = ast.getVelocity();
             if (aLoc == null || aVel == null) continue;
@@ -5436,22 +5508,38 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
 
         private static DerelictRecoveryCampaignListener instance = null;
 
-        public static final List<DerelictSalvageRecord> pendingDeliveries = new ArrayList<DerelictSalvageRecord>();
+        /**
+         * Очередь доставки живёт в MemoryAPI сектора обычными строками (variantId|hullName|chance|dmodMin|dmodMax|oob|destroyed).
+         * Так она переживает сохранение/загрузку, но НЕ тянет в сейв наши классы — мод можно выключить.
+         */
+        public static final String PENDING_MEM_KEY = "$dynamicAsteroids_pendingDeliveries";
+
+        /** Сектор, в который зарегистрирован transient-слушатель (сбрасывается при загрузке сейва). */
+        private static com.fs.starfarer.api.campaign.SectorAPI registeredSector = null;
+
+        private static boolean transientListenerRegistered = false;
 
         private boolean processed = false;
 
         public static synchronized void ensureRegistered() {
             try {
-                if (Global.getSector() == null) return;
+                com.fs.starfarer.api.campaign.SectorAPI sector = Global.getSector();
+                if (sector == null) return;
                 if (instance == null) {
                     instance = new DerelictRecoveryCampaignListener();
                 }
-                if (!Global.getSector().hasTransientScript(instance.getClass())) {
-                    Global.getSector().addTransientScript(instance);
+                if (registeredSector != sector) {
+                    // После загрузки сейва CampaignEngine новый: transient-списки пустые, флаг сбрасываем.
+                    registeredSector = sector;
+                    transientListenerRegistered = false;
+                }
+                if (!sector.hasTransientScript(DerelictRecoveryCampaignListener.class)) {
+                    sector.addTransientScript(instance);
                     log.info("Dynamic Asteroids: Registered DerelictRecoveryCampaignListener as Sector transient script.");
                 }
-                if (!Global.getSector().getAllListeners().contains(instance)) {
-                    Global.getSector().addTransientListener(instance);
+                if (!transientListenerRegistered) {
+                    sector.addTransientListener(instance);
+                    transientListenerRegistered = true;
                     log.info("Dynamic Asteroids: Registered DerelictRecoveryCampaignListener as Sector transient listener.");
                 }
             } catch (Throwable t) {
@@ -5459,41 +5547,134 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
             }
         }
 
-        public static synchronized void deliverPendingDeliveriesNow() {
-            if (instance != null && !pendingDeliveries.isEmpty()) {
-                instance.deliverAllPendingToFleet();
+        // ---- Хранилище очереди в памяти сектора (без сериализации наших классов) ----
+
+        private static List<String> readPending() {
+            List<String> out = new ArrayList<String>();
+            try {
+                com.fs.starfarer.api.campaign.SectorAPI sector = Global.getSector();
+                if (sector == null) return out;
+                Object raw = sector.getMemoryWithoutUpdate().get(PENDING_MEM_KEY);
+                if (!(raw instanceof List)) return out;
+                for (Object o : (List<?>) raw) {
+                    if (o instanceof String && !((String) o).isEmpty()) out.add((String) o);
+                }
+            } catch (Throwable t) {
+            }
+            return out;
+        }
+
+        private static void writePending(List<String> queue) {
+            try {
+                com.fs.starfarer.api.campaign.SectorAPI sector = Global.getSector();
+                if (sector == null) return;
+                if (queue == null || queue.isEmpty()) {
+                    sector.getMemoryWithoutUpdate().unset(PENDING_MEM_KEY);
+                } else {
+                    sector.getMemoryWithoutUpdate().set(PENDING_MEM_KEY, new ArrayList<String>(queue));
+                }
+            } catch (Throwable t) {
+            }
+        }
+
+        private static String sanitizeField(String s) {
+            if (s == null) return "";
+            return s.replace('|', '/').replace('\n', ' ').replace('\r', ' ');
+        }
+
+        private static String encodeRecord(DerelictSalvageRecord rec) {
+            return sanitizeField(rec.variantId) + "|" + sanitizeField(rec.hullName) + "|"
+                    + rec.rescueChance + "|" + rec.minDmodProb + "|" + rec.maxDmodProb + "|"
+                    + (rec.outOfBounds ? "1" : "0") + "|" + (rec.destroyed ? "1" : "0");
+        }
+
+        private static String extractVariantId(String raw) {
+            if (raw == null) return null;
+            int i = raw.indexOf('|');
+            return (i < 0) ? raw : raw.substring(0, i);
+        }
+
+        private static DerelictSalvageRecord decodeRecord(String raw) {
+            if (raw == null || raw.isEmpty()) return null;
+            String[] p = raw.split("\\|", -1);
+            if (p.length < 5 || p[0].isEmpty()) return null;
+            try {
+                DerelictSalvageRecord rec = new DerelictSalvageRecord(p[0], p[1],
+                        Float.parseFloat(p[2]), Float.parseFloat(p[3]), Float.parseFloat(p[4]));
+                if (p.length > 5) rec.outOfBounds = "1".equals(p[5]);
+                if (p.length > 6) rec.destroyed = "1".equals(p[6]);
+                return rec;
+            } catch (Throwable t) {
+                return null;
+            }
+        }
+
+        private static synchronized List<DerelictSalvageRecord> takePendingDeliveries() {
+            List<String> raw = readPending();
+            writePending(new ArrayList<String>());
+            List<DerelictSalvageRecord> out = new ArrayList<DerelictSalvageRecord>();
+            for (String s : raw) {
+                DerelictSalvageRecord rec = decodeRecord(s);
+                if (rec != null) out.add(rec);
+            }
+            return out;
+        }
+
+        private static synchronized void restorePending(List<DerelictSalvageRecord> recs) {
+            if (recs == null || recs.isEmpty()) return;
+            List<String> queue = readPending();
+            for (DerelictSalvageRecord rec : recs) {
+                if (rec != null && rec.variantId != null) queue.add(encodeRecord(rec));
+            }
+            writePending(queue);
+        }
+
+        public static synchronized boolean hasPendingDeliveries() {
+            try {
+                com.fs.starfarer.api.campaign.SectorAPI sector = Global.getSector();
+                if (sector == null) return false;
+                Object raw = sector.getMemoryWithoutUpdate().get(PENDING_MEM_KEY);
+                return (raw instanceof List) && !((List<?>) raw).isEmpty();
+            } catch (Throwable t) {
+                return false;
+            }
+        }
+
+        public static void deliverPendingDeliveriesNow() {
+            DerelictRecoveryCampaignListener inst;
+            synchronized (DerelictRecoveryCampaignListener.class) {
+                inst = instance;
+            }
+            if (inst != null && hasPendingDeliveries()) {
+                inst.deliverAllPendingToFleet();
             }
         }
 
         public static synchronized void clearQueue() {
-            pendingDeliveries.clear();
+            writePending(new ArrayList<String>());
             if (instance != null) {
                 instance.processed = false;
-
             }
-
         }
 
         public static synchronized void queueForRecovery(DerelictSalvageRecord rec) {
             if (rec == null || rec.variantId == null) return;
             ensureRegistered();
-            for (DerelictSalvageRecord existing : pendingDeliveries) {
-                if (rec.variantId.equals(existing.variantId)) {
-                    log.info("Dynamic Asteroids: Derelict [" + rec.variantId + "] already in pendingDeliveries queue, updating.");
+            List<String> queue = readPending();
+            for (String existing : queue) {
+                if (rec.variantId.equals(extractVariantId(existing))) {
+                    log.info("Dynamic Asteroids: Derelict [" + rec.variantId + "] already in pending queue, updating.");
                     return;
-
                 }
-
             }
-
-            pendingDeliveries.add(rec);
-            log.info("Dynamic Asteroids: QUEUED derelict [" + rec.variantId + "] (" + rec.hullName + ") for direct fleet transfer! (Queue count: " + pendingDeliveries.size() + ")");
-
+            queue.add(encodeRecord(rec));
+            writePending(queue);
+            log.info("Dynamic Asteroids: QUEUED derelict [" + rec.variantId + "] (" + rec.hullName + ") for direct fleet transfer! (Queue count: " + queue.size() + ")");
         }
 
         public DerelictRecoveryCampaignListener() {
-            super(true); // transient
-
+            // false = НЕ персистентный: НЕ регистрируется через Sector.addListener и НЕ попадает в campaign.xml.
+            super(false);
         }
 
         @Override
@@ -5520,24 +5701,27 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
         @Override
 
         public void advance(float amount) {
-            if (!pendingDeliveries.isEmpty()) {
-                log.info("Dynamic Asteroids: EveryFrameScript.advance delivering " + pendingDeliveries.size() + " pending derelict(s) on campaign map.");
+            if (hasPendingDeliveries()) {
+                log.info("Dynamic Asteroids: EveryFrameScript.advance delivering pending derelict(s) on campaign map.");
                 deliverAllPendingToFleet();
-
             }
-
         }
 
         private synchronized void deliverAllPendingToFleet() {
-            if (pendingDeliveries.isEmpty()) return;
+            List<DerelictSalvageRecord> toProcess = takePendingDeliveries();
+            if (toProcess.isEmpty()) return;
             try {
-                if (Global.getSector() == null) return;
+                if (Global.getSector() == null) {
+                    restorePending(toProcess);
+                    return;
+                }
                 CampaignFleetAPI playerFleet = Global.getSector().getPlayerFleet();
-                if (playerFleet == null) return;
-                log.info("Dynamic Asteroids: Executing direct fleet delivery for " + pendingDeliveries.size() + " derelict(s)...");
+                if (playerFleet == null) {
+                    restorePending(toProcess);
+                    return;
+                }
+                log.info("Dynamic Asteroids: Executing direct fleet delivery for " + toProcess.size() + " derelict(s)...");
                 Random rnd = new Random();
-                List<DerelictSalvageRecord> toProcess = new ArrayList<DerelictSalvageRecord>(pendingDeliveries);
-                pendingDeliveries.clear();
                 processed = true;
                 for (DerelictSalvageRecord rec : toProcess) {
                     if (rec == null || rec.variantId == null) continue;
@@ -7139,12 +7323,8 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
     // PLAYER ASTEROID KILL REWARD SYSTEM (Easter Egg & Fighter Drops)
     // =========================================================================
 
-    private void checkPlayerDestroyedAsteroids(float amount) {
+    private void checkPlayerDestroyedAsteroids() {
         if (engine == null || isTitleScreen) return;
-        asteroidCheckTimer += amount;
-        if (asteroidCheckTimer < ASTEROID_CHECK_INTERVAL) return;
-        asteroidCheckTimer = 0f;
-
         ShipAPI playerShip = getPlayerShipSafely();
         if (playerShip == null || !playerShip.isAlive()) return;
 
@@ -7162,7 +7342,7 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
                 CombatEntityAPI target = proj.getDamageTarget();
                 if (isValidAsteroidTarget(target)) {
                     target.getCustomData().put("DA_LAST_PLAYER_HIT_TIME", totalCombatTime);
-                    if (target.getHitpoints() <= 0f) {
+                    if (target.getHitpoints() <= 0f || target.isExpired()) {
                         processPlayerAsteroidKill(target, playerShip);
                     }
                 }
@@ -7183,7 +7363,7 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
                 CombatEntityAPI target = m.getDamageTarget();
                 if (isValidAsteroidTarget(target)) {
                     target.getCustomData().put("DA_LAST_PLAYER_HIT_TIME", totalCombatTime);
-                    if (target.getHitpoints() <= 0f) {
+                    if (target.getHitpoints() <= 0f || target.isExpired()) {
                         processPlayerAsteroidKill(target, playerShip);
                     }
                 }
@@ -7202,7 +7382,7 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
                 CombatEntityAPI target = beam.getDamageTarget();
                 if (isValidAsteroidTarget(target)) {
                     target.getCustomData().put("DA_LAST_PLAYER_HIT_TIME", totalCombatTime);
-                    if (target.getHitpoints() <= 0f) {
+                    if (target.getHitpoints() <= 0f || target.isExpired()) {
                         processPlayerAsteroidKill(target, playerShip);
                     }
                 }
@@ -7241,12 +7421,6 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
         float vx = vel != null ? vel.x * 0.7f : 0f;
         float vy = vel != null ? vel.y * 0.7f : 0f;
         boolean isMegalith = target.getCustomData().containsKey("DA_IS_MEGALITH");
-
-        // Small asteroid drop rate limit: strictly not more often than once every 60 seconds!
-        if (!isMegalith && (totalCombatTime - lastSmallAsteroidDropTime < SMALL_ASTEROID_DROP_COOLDOWN)) {
-            return;
-        }
-
         float derelictChance = isMegalith ? megalithDerelictDropChance : 0f;
         float fighterChance = isMegalith ? 0.015f : playerKillFighterDropChance;
         float resourceChance = isMegalith ? 0.200f : playerKillResourceDropChance;
@@ -7289,10 +7463,6 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
                     engine.getCombatUI().addMessage(1, alert, new Color(100, 240, 255));
                 }
                 engine.addFloatingText(egg.getLocation(), IS_RUSSIAN ? ("ИСТРЕБИТЕЛЬ: " + fName) : ("FIGHTER: " + fName), 22f, new Color(100, 240, 255), egg, 0.3f, 3.5f);
-                if (!isMegalith) {
-                    lastSmallAsteroidDropTime = totalCombatTime;
-                }
-                return;
             }
         }
 
@@ -7303,9 +7473,6 @@ Number nMinRocks = getLunaNumber("da_minFieldRocks");
             String specificType = resPool[random.nextInt(resPool.length)];
             CombatEntityAPI egg = spawnOtherEasterEggAtLocation(loc.x + (random.nextFloat() - 0.5f) * 60f, loc.y + (random.nextFloat() - 0.5f) * 60f, vx, vy, specificType);
             if (egg != null) {
-                if (!isMegalith) {
-                    lastSmallAsteroidDropTime = totalCombatTime;
-                }
                 String nameRu = "Тайник Домена";
                 String nameEn = "Domain Cache";
                 if ("PROBE".equals(specificType)) { nameRu = "Зонд Домена"; nameEn = "Survey Probe"; }

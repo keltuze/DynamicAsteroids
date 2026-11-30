@@ -1,6 +1,6 @@
 {
     "activePreset": 2,
-    "language": "en",
+    "language": "ru",
     "enableInSimulation": true,
     "simulationToggleKey": "SLASH",
     "minFieldRocks": 140,
@@ -43,8 +43,8 @@
     "stationAsteroidDamageMult": 0.02,
     "enableStationDeflectionDome": true,
     "stationDomeMargin": 140.0,
-    "playerKillResourceDropChance": 0.002,
-    "playerKillFighterDropChance": 0.0005,
+    "playerKillResourceDropChance": 0.005,
+    "playerKillFighterDropChance": 0.001,
     "derelictSpawnChance": 0.015,
     "otherEasterEggChance": 0.06,
     "derelictRescueHoldTime": 60.0,

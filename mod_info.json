@@ -4,7 +4,7 @@
   "author": "keltuze",
   "utility": "true",
   "version": "2.1.1",
-  "description": "Dynamic Asteroids 2.1.1: living asteroid belts, kinetic ramming damage, colossal megaliths, smart point defense, shield magnet, derelict recovery and full LunaLib configuration. This English-package build keeps the LunaLib settings page in English, while in-game combat messages are in Russian by default. Switch the language in LunaLib -> Dynamic Asteroids -> Mod language. Save-safe: the mod can be disabled in the middle of a campaign.",
+  "description": "Dynamic Asteroids 2.1.1: living asteroid belts, kinetic ramming damage, colossal megaliths, smart point defense, shield magnet, derelict recovery and full LunaLib configuration. New saves are fully detached from the campaign, so the mod can be removed mid-campaign. English is the default language; Russian can be enabled in LunaLib -> Dynamic Asteroids -> Mod language. The LunaLib settings page itself is English-only for now.",
   "gameVersion": "0.98.5a-RC4",
   "modPlugin": "data.scripts.DynamicAsteroidsModPlugin",
   "jars": [

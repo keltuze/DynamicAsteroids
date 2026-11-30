@@ -1,7 +1,7 @@
 modID,fieldID,fieldName,fieldType,defaultValue,secondaryValue,fieldDescription,minValue,maxValue,tab
 dynamic_asteroids,da_header_lang,Language,Header,Language of the mod messages,,,,,Asteroid Stream
-dynamic_asteroids,da_language,Mod language,Radio,ru,"en,ru","Language of combat messages, HUD and notifications. This button is the main language source. Applies right after you press Save.",,,Asteroid Stream
-dynamic_asteroids,da_lang_note,Note,Text,"The settings page text is loaded from a file once at startup, so it stays in English in this build. In-game messages are in Russian by default; use the switch above to change them.",,,,,Asteroid Stream
+dynamic_asteroids,da_language,Mod language,Radio,en,"en,ru","Language of combat messages, HUD and notifications. English is the default. Select ru to switch in-game messages to Russian. Applies right after you press Save.",,,Asteroid Stream
+dynamic_asteroids,da_lang_note,Note,Text,"The LunaLib settings page itself is English-only for now. In-game messages default to English; use the Mod language switch above to enable Russian.",,,,,Asteroid Stream
 dynamic_asteroids,da_header_sim,Presets and Simulation,Header,Stream and mode parameters,,,,,Asteroid Stream
 dynamic_asteroids,da_activePreset,Active preset,Int,2,,"0=Custom (all sliders manual); 1=Cinematic (70-280 rocks / 400 speed / 0.5 percent derelicts / 1.0 percent loot / 40 speed megalith); 2=Balanced [Default] (140-560 rocks / 600 speed / 1.5 percent derelicts / 2.0 percent loot / 45 speed megalith, range 30-60); 3=Storm (210-700 rocks / 1200 speed / 3.5 percent derelicts / 4.0 percent loot / 110 speed megalith); 4=Chaos [High risk / High reward] (350-700 rocks / 3000 speed / 7.0 percent derelicts / 8.0 percent loot / 210 speed megalith)",0,4,Asteroid Stream
 dynamic_asteroids,da_directorCycleMode,Director cycle mode,Int,0,,0=Living cycles (torrent and bursts alternate); 1=Continuous torrent; 2=Waves with lulls,0,2,Asteroid Stream

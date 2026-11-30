@@ -10,41 +10,48 @@
 
 ---
 
-## 📦 Download (v2.1.1 — English build)
-
-> **Important language note:** This release is temporarily distributed as a **single English-package build**. The **LunaLib settings page is in English**, while **in-game combat messages are in Russian by default**. The language switch is built into LunaLib: open **LunaLib (F2) → Dynamic Asteroids → Mod language** and select `en` or `ru`.
+## 📦 Download (v2.1.1)
 
 | Edition | Package | Highlights | Direct Download |
 | :--- | :---: | :--- | :--- |
-| **Standard Edition (EN package)** | 🇬🇧 English | Full mod package. LunaLib settings page in English; in-game messages default to Russian with an instant EN/RU switch. | [**`DynamicAsteroids_v2.1.1.zip`**](https://github.com/keltuze/DynamicAsteroids/releases/download/v2.1.1/DynamicAsteroids_v2.1.1.zip) |
+| **Standard Edition** | 🇬🇧 English | Full mod package. English is the default in-game language; Russian can be enabled in LunaLib. | [**`DynamicAsteroids_v2.1.1.zip`**](https://github.com/keltuze/DynamicAsteroids/releases/download/v2.1.1/DynamicAsteroids_v2.1.1.zip) |
 
 > 🔗 All release assets and past versions are available on the [**GitHub Releases Page**](https://github.com/keltuze/DynamicAsteroids/releases).
 
 ---
 
+## 🌐 Language
+
+* **English is the default language** for in-game combat messages, HUD warnings and notifications.
+* **Russian is available through LunaLib:** open **LunaLib (F2) → Dynamic Asteroids → Mod language**, select `ru`, then press **Save**. The change is applied immediately without restarting the game or battle.
+* **The LunaLib settings page itself is English-only for now.** Only the in-game mod messages switch to Russian.
+
+---
+
 ## 🚀 What's New in v2.1.1
 
-### 🌐 1. Built-in LunaLib Language Switch
-* **English settings, Russian game by default:** The LunaLib configuration page stays in English in this build, while combat messages, HUD warnings and notifications start in Russian.
-* **Instant switching:** Open **LunaLib (F2) → Dynamic Asteroids → Mod language**, choose `English` or `Русский`, and press **Save**. The change is applied immediately without restarting the game or the battle.
-* **Single package:** There is no separate RU archive in this release. Both languages are included in the same JAR and selected through LunaLib.
+### 🧹 1. Campaign-Detachable New Saves
+* **New saves no longer keep the mod attached to the campaign.** The mod does not persist its campaign listener in newly created saves.
+* **Safe mid-campaign removal:** you can disable or remove Dynamic Asteroids from an existing campaign without `CannotResolveClassException` errors or broken save data.
+* Existing saves created by older versions are cleaned up automatically by `DynamicAsteroidsModPlugin`.
 
-### 🛡️ 2. Save-Safe Removal & Legacy Cleanup
-* **New mod plugin:** `DynamicAsteroidsModPlugin` removes old persisted derelict-recovery listeners from existing saves.
-* **Campaign-safe toggle:** The mod can now be disabled in the middle of a campaign without `CannotResolveClassException` errors.
+### 🌐 2. English by Default, Russian via LunaLib
+* **English is the default language** for all in-game mod messages.
+* **Russian can be enabled in LunaLib:** **LunaLib (F2) → Dynamic Asteroids → Mod language → `ru` → Save**.
+* **The settings page remains in English for now.** The switch changes in-game messages only; the LunaLib configuration text is not translated yet.
 
 ### 🔧 3. Stability & Compatibility Fixes
-* **Java 17 reflection fixes:** Improved compatibility with modern JVMs and custom Starsector runtimes.
-* **No more log spam:** Repeated warning/error spam has been cleaned up.
-* **Reduced stutter:** Combat-loop allocation and per-frame overhead were trimmed for smoother performance.
-* **Reliable derelict recovery:** Stabilized derelicts are reliably delivered to the player fleet, and asteroid fleet credit is handled correctly.
+* **Java 17 reflection fixes** for modern JVMs and custom Starsector runtimes.
+* **No more log spam** from repeated warnings and errors.
+* **Reduced stutter** through combat-loop allocation and per-frame overhead cleanup.
+* **Reliable derelict recovery:** stabilized derelicts are consistently delivered to the player fleet, and asteroid fleet credit is handled correctly.
 
 ### ☄️ 4. Core v2.1.x Gameplay
-* **Zero-allocation combat loop:** Removed thousands of lines of dead code and per-frame allocations to reduce GC pressure.
-* **Cinematic megalith rebalance:** Colossal megaliths are 50% slower, heavier and easier for the fleet to react to.
+* **Zero-allocation combat loop:** thousands of lines of dead code and per-frame allocations removed to reduce GC pressure.
+* **Cinematic megalith rebalance:** colossal megaliths are 50% slower, heavier and easier for the fleet to react to.
 * **Disciplined point defense:** PD weapons ignore colossal megaliths and prioritize missiles, strike craft and destructible rocks.
-* **Smooth shield magnet:** Cargo pods, probes, cryopods and other valuables are pulled directly to the hull; derelicts moor safely outside the shield.
-* **60-second asteroid loot cooldown:** Valuable drops from small asteroids are paced, while megaliths keep their independent rare loot rolls.
+* **Smooth shield magnet:** cargo pods, probes, cryopods and other valuables are pulled directly to the hull; derelicts moor safely outside the shield.
+* **60-second asteroid loot cooldown:** valuable drops from small asteroids are paced, while megaliths keep their independent rare loot rolls.
 
 ---
 
@@ -88,12 +95,12 @@ Test features safely in the simulator:
 2. Extract into your `Starsector/mods/` directory.
 3. Ensure **LunaLib** is installed and enabled.
 4. Activate **Dynamic Asteroids** in the launcher.
-5. Save-game compatible: safe to add or remove mid-campaign.
+5. Save-game compatible. New saves are detached from the mod and safe to remove mid-campaign.
 
 ### Language setup
-* Default in-game language: **Russian**.
-* To switch: **LunaLib (F2) → Dynamic Asteroids → Mod language → English / Русский → Save**.
-* The LunaLib settings page remains in English in this build.
+* Default in-game language: **English**.
+* To switch to Russian: **LunaLib (F2) → Dynamic Asteroids → Mod language → `ru` → Save**.
+* The LunaLib settings page remains in English for now.
 
 ---
 
